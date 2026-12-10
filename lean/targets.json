@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-113635-4287-HannaA372577DoubleCompositionModFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A372577, specified by\n$$\nA(x)^2=A\\bigl(A(xA(x)+xA(x)^2)\\bigr),\\qquad [x]A(x)=1.\n$$\nShow that such a series exists and that for every such series and every positive integer $n$, Hanna's conjectured congruences hold.\n$$\na(6n-3)\\equiv 3\\pmod 4,\\qquad\na(6n-k)\\equiv 1\\pmod 4\\quad(k\\in\\{0,1,2,4,5\\}).\n$$\nEquivalently, for each positive index $m$,\n$$\na(m)\\equiv\\begin{cases}\n3\\pmod 4,& m\\equiv 3\\pmod 6,\\\\\n1\\pmod 4,& m\\not\\equiv 3\\pmod 6.\n\\end{cases}\n$$",
+          "title": "Hanna’s modulo-four classification conjecture for OEIS A372577",
+          "value": "The conjecture gives the remainder modulo four of every coefficient of a series defined by a nested self-composition equation. The remainder depends only on the index modulo six, and the oddness of all coefficients follows."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb Z[[x]]$ 为 OEIS A372577 的普通生成级数，由下式及归一化条件确定。\n$$\nA(x)^2=A\\bigl(A(xA(x)+xA(x)^2)\\bigr),\\qquad [x]A(x)=1.\n$$\n证明这样的级数存在，且对每个这样的级数及每个正整数 $n$，Hanna 猜想的同余关系成立。\n$$\na(6n-3)\\equiv 3\\pmod 4,\\qquad\na(6n-k)\\equiv 1\\pmod 4\\quad(k\\in\\{0,1,2,4,5\\}).\n$$\n等价地，对每个正下标 $m$，\n$$\na(m)\\equiv\\begin{cases}\n3\\pmod 4,& m\\equiv 3\\pmod 6,\\\\\n1\\pmod 4,& m\\not\\equiv 3\\pmod 6.\n\\end{cases}\n$$",
+          "title": "Hanna 的 OEIS A372577 系数模 4 分类猜想",
+          "value": "该猜想给出由嵌套自复合方程定义的级数所有系数模 4 的余数。余数仅取决于下标模 6 的余数，并由此推出所有系数均为奇数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, third paragraph, “Conjecture: a(6*n - 3) == 3 (mod 4) and a(6*n - k) == 1 (mod 4) when k = {0,1,2,4,5} for n >= 1.” Definition in NAME and FORMULA (1), normalization in OFFSET and EXAMPLE.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the congruence classification in OEIS A372577. TrureTuring proves the full classification in hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. Its generating_equation and generating_unique theorems specify the normalized series and identify any such integer formal power series with generatingSeries.",
+        "revision": "3c2cb02801239a72f2287f880f3e3ecded4783ff",
+        "sha256": "95ca9e38f890770042fcf6fa6e0ac6fe645401792a7ff9c8f6d475f0b4f40a85"
+      },
+      "state": "preparing",
+      "target_digest": "6885d21892bf5aa79979d27bf09ece30e80440ede0826c911697734c1bfb2d4c"
+    }
+  }
 }
