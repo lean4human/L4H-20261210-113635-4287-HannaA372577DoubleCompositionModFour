@@ -24,6 +24,30 @@
           "value": "该猜想按下标模六的余类给出每个正下标系数模四的余数，并由此推出每个正下标系数都是奇数。零次系数为零。"
         }
       },
+      "review": {
+        "boundary_cases": "第一个下标组覆盖 1 至 6，其中下标 3 取余数 3，下标 6 取余数 1。零次项由常数项等式给出。系数的整数代表元无论符号如何，模四余数解释相同。",
+        "correspondence": {
+          "conclusion": "目标的第一个合取项给出归一化级数的存在性。第二个合取项逐一给出每个满足方程的级数在所有正下标处的整数模四余数。余数为 3 的情形恰是下标模六余 3。",
+          "correspondence": "六项一组的写法以 6n−5 至 6n 枚举每组下标。每个正下标 m 唯一落入一组，取其中的 k 使 m 等于 6n−k，且 k 等于 3 恰对应 m 模六余 3。Lean 的条件表达式同时编码六个余类。",
+          "definitions": "orig.html 的 NAME、FORMULA (1)、OFFSET 与 EXAMPLE 共同确定普通生成级数及下标。题面取整数形式幂级数 A，a(n) 是 x 的 n 次系数，Lean 用 PowerSeries ℤ 和 coeff n A 表示。",
+          "hypotheses": "级数的常数项为零，一次项系数为一，并满足指定的二重代入等式。因为两个内层级数的常数项都为零，两个形式复合都有定义。分类的下标是正自然数。",
+          "reviewer": "site-review-DatoMImRmtcrGMjpunulGhme8sB2LwdIG_YmVTpwLjQ",
+          "scope": "数学对应性涵盖双语题面、假设及价值说明。Hanna 的原猜想对应正下标同余。存在性显式写入目标，唯一性支持源级数的识别。奇数性来自分类，零次系数来自归一化。",
+          "source_statement": "orig.html 第 166 行是 COMMENTS 的第三个条目。它对每个正整数 n 给出 6n−3 处余数为 3，并列出同一组六个正下标中余数为 1 的其余五处。第 163 行另载正下标系数的奇数性观察。"
+        },
+        "dependencies": "两次代入使用零常数项条件。原级数的识别用 generating_unique，后续分类用 hanna_conjecture。odd_coefficients 复用模四余数。审核范围是冻结内容的数学与出处对应。",
+        "domains": "PowerSeries ℤ 的系数属于整数，变量用 X 表示，coeff 由自然数下标选取整数系数。对下标取模用自然数模六，对系数取模用整数模四。",
+        "evidence": {
+          "audit_sha256": "fc61ca194eceeea2f8dad5ba9ccc7a9233df59bce932578cee69bc38ce6d8c3e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e5569682ad561ef307467076edc1c0dc702f08e017063b602586c1136002cfa8"
+        },
+        "nonvacuity": "solution.lean 的 generatingSeries 由系数稳定的迭代极限乘 X 构造，generating_equation 给出归一化等式，因而可以把这个见证代入目标的全称结论。",
+        "preparer": "site-publication-8acbdd0efd944acd2668776f3bd15a1f959cbe97",
+        "reviewer": "site-review-DatoMImRmtcrGMjpunulGhme8sB2LwdIG_YmVTpwLjQ",
+        "source_sha256": "ed9e8ca0bb32c0a5e51d6fd75246e5ae29250995442bf654586261889d518eae",
+        "target_digest": "6885d21892bf5aa79979d27bf09ece30e80440ede0826c911697734c1bfb2d4c"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "8acbdd0efd944acd2668776f3bd15a1f959cbe97",
         "sha256": "ed9e8ca0bb32c0a5e51d6fd75246e5ae29250995442bf654586261889d518eae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6885d21892bf5aa79979d27bf09ece30e80440ede0826c911697734c1bfb2d4c"
     }
   }
