@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A372577, specified by",
+      "id": "integer-series",
+      "lean_fragment": "A : PowerSeries ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "归一化条件为 $a(0)=0$、$a(1)=1$",
+      "id": "normalization",
+      "lean_fragment": "constantCoeff A = 0 ∧ coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)^2=A\\bigl(A(xA(x)+xA(x)^2)\\bigr)",
+      "id": "double-substitution",
+      "lean_fragment": "A ^ 2 = A.subst (A.subst (X * A + X * A ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "证明这样的级数存在，且对每个这样的级数及每个正整数 $n$，Hanna 猜想的同余关系成立。",
+      "id": "existence-and-universality",
+      "lean_fragment": "  (∃ A : PowerSeries ℤ,\n    constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n      A ^ 2 = A.subst (A.subst (X * A + X * A ^ 2))) ∧\n  ∀ (A : PowerSeries ℤ),\n    constantCoeff A = 0 →\n    coeff 1 A = 1 →\n    A ^ 2 = A.subst (A.subst (X * A + X * A ^ 2)) →\n    ∀ n : ℕ, 0 < n →\n      coeff n A % 4 = if n % 6 = 3 then 3 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(6n-3)\\equiv 3\\pmod 4,\\qquad\na(6n-k)\\equiv 1\\pmod 4\\quad(k\\in\\{0,1,2,4,5\\}).",
+      "id": "positive-index-original-congruences",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n      coeff n A % 4 = if n % 6 = 3 then 3 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等价地，对每个正下标 $m$，\n$$\na(m)\\equiv\\begin{cases}\n3\\pmod 4,& m\\equiv 3\\pmod 6,\\\\\n1\\pmod 4,& m\\not\\equiv 3\\pmod 6.\n\\end{cases}\n$$",
+      "id": "piecewise-mod-four",
+      "lean_fragment": "if n % 6 = 3 then 3 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "so each positive-index coefficient is odd.",
+      "id": "odd-positive-coefficients",
+      "lean_fragment": "coeff n A % 4 = if n % 6 = 3 then 3 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "零次系数为零。",
+      "id": "degree-zero-value",
+      "lean_fragment": "constantCoeff A = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8acbdd0efd944acd2668776f3bd15a1f959cbe97",
+  "reading": {
+    "en": {
+      "contribution": "The target asserts that a normalized integer series exists and classifies every positive-index coefficient of every such series. The two residues imply oddness at positive indices, and the degree-zero coefficient is fixed to zero by normalization.",
+      "credit": "Paul D. Hanna posed the congruence conjecture in the third COMMENTS paragraph of OEIS A372577. Trureturing’s later formalization proves the classification and derives oddness. Its generating-series lemmas establish the existence and uniqueness of the normalized series.",
+      "motivation": "Hanna’s self-composition equation defines an integer sequence one coefficient at a time. Reducing the series modulo four asks whether all of those coefficients follow a single six-index pattern.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A372577, specified by\n$$\nA(x)^2=A\\bigl(A(xA(x)+xA(x)^2)\\bigr),\\qquad [x]A(x)=1.\n$$\nShow that such a series exists and that for every such series and every positive integer $n$, Hanna's conjectured congruences hold.\n$$\na(6n-3)\\equiv 3\\pmod 4,\\qquad\na(6n-k)\\equiv 1\\pmod 4\\quad(k\\in\\{0,1,2,4,5\\}).\n$$\nEquivalently, for each positive index $m$,\n$$\na(m)\\equiv\\begin{cases}\n3\\pmod 4,& m\\equiv 3\\pmod 6,\\\\\n1\\pmod 4,& m\\not\\equiv 3\\pmod 6.\n\\end{cases}\n$$",
+      "title": "Hanna’s modulo-four classification conjecture for OEIS A372577"
+    },
+    "zh": {
+      "contribution": "目标断言归一化整数级数存在，并对每个这样的级数的所有正下标给出模四余数。两种余数推出正下标系数的奇数性，归一化给出零次系数为零。",
+      "credit": "Paul D. Hanna 在 OEIS A372577 的 COMMENTS 第三段提出同余猜想。Trureturing 的后续形式化证明了分类及其奇数性推论，其中关于生成级数的引理给出归一化级数的存在性与唯一性。",
+      "motivation": "Hanna 的自复合方程逐次决定整数生成级数的系数。把系数模四约化后，可以考察所有正下标是否共同遵循一个周期为六的余数规律。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb Z[[x]]$ 为 OEIS A372577 的普通生成级数，由下式及归一化条件确定。\n$$\nA(x)^2=A\\bigl(A(xA(x)+xA(x)^2)\\bigr),\\qquad [x]A(x)=1.\n$$\n证明这样的级数存在，且对每个这样的级数及每个正整数 $n$，Hanna 猜想的同余关系成立。\n$$\na(6n-3)\\equiv 3\\pmod 4,\\qquad\na(6n-k)\\equiv 1\\pmod 4\\quad(k\\in\\{0,1,2,4,5\\}).\n$$\n等价地，对每个正下标 $m$，\n$$\na(m)\\equiv\\begin{cases}\n3\\pmod 4,& m\\equiv 3\\pmod 6,\\\\\n1\\pmod 4,& m\\not\\equiv 3\\pmod 6.\n\\end{cases}\n$$",
+      "title": "Hanna 的 OEIS A372577 系数模 4 分类猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113635-4287-HannaA372577DoubleCompositionModFour",
+  "review_scope": {
+    "boundary_cases": "第一个下标组覆盖 1 至 6，其中下标 3 取余数 3，下标 6 取余数 1。零次项由常数项等式给出。系数的整数代表元无论符号如何，模四余数解释相同。",
+    "correspondence": {
+      "conclusion": "目标的第一个合取项给出归一化级数的存在性。第二个合取项逐一给出每个满足方程的级数在所有正下标处的整数模四余数。余数为 3 的情形恰是下标模六余 3。",
+      "correspondence": "六项一组的写法以 6n−5 至 6n 枚举每组下标。每个正下标 m 唯一落入一组，取其中的 k 使 m 等于 6n−k，且 k 等于 3 恰对应 m 模六余 3。Lean 的条件表达式同时编码六个余类。",
+      "definitions": "orig.html 的 NAME、FORMULA (1)、OFFSET 与 EXAMPLE 共同确定普通生成级数及下标。题面取整数形式幂级数 A，a(n) 是 x 的 n 次系数，Lean 用 PowerSeries ℤ 和 coeff n A 表示。",
+      "hypotheses": "级数的常数项为零，一次项系数为一，并满足指定的二重代入等式。因为两个内层级数的常数项都为零，两个形式复合都有定义。分类的下标是正自然数。",
+      "reviewer": "site-review-DatoMImRmtcrGMjpunulGhme8sB2LwdIG_YmVTpwLjQ",
+      "scope": "数学对应性涵盖双语题面、假设及价值说明。Hanna 的原猜想对应正下标同余。存在性显式写入目标，唯一性支持源级数的识别。奇数性来自分类，零次系数来自归一化。",
+      "source_statement": "orig.html 第 166 行是 COMMENTS 的第三个条目。它对每个正整数 n 给出 6n−3 处余数为 3，并列出同一组六个正下标中余数为 1 的其余五处。第 163 行另载正下标系数的奇数性观察。"
+    },
+    "dependencies": "两次代入使用零常数项条件。原级数的识别用 generating_unique，后续分类用 hanna_conjecture。odd_coefficients 复用模四余数。审核范围是冻结内容的数学与出处对应。",
+    "domains": "PowerSeries ℤ 的系数属于整数，变量用 X 表示，coeff 由自然数下标选取整数系数。对下标取模用自然数模六，对系数取模用整数模四。",
+    "nonvacuity": "solution.lean 的 generatingSeries 由系数稳定的迭代极限乘 X 构造，generating_equation 给出归一化等式，因而可以把这个见证代入目标的全称结论。",
+    "preparer": "site-publication-8acbdd0efd944acd2668776f3bd15a1f959cbe97",
+    "reviewer": "site-review-DatoMImRmtcrGMjpunulGhme8sB2LwdIG_YmVTpwLjQ",
+    "source_sha256": "ed9e8ca0bb32c0a5e51d6fd75246e5ae29250995442bf654586261889d518eae",
+    "target_digest": "6885d21892bf5aa79979d27bf09ece30e80440ede0826c911697734c1bfb2d4c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Third paragraph of COMMENTS. The congruence conjecture specifies the residue at every positive index by its class modulo six. NAME and the first formula define the series. OFFSET and EXAMPLE specify the indexing.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence classification in OEIS A372577. The cited Trureturing formalization proves the classification at every positive index. Its separate existence and uniqueness results identify the normalized integer series with the series in the source.",
+    "revision": "8acbdd0efd944acd2668776f3bd15a1f959cbe97",
+    "sha256": "ed9e8ca0bb32c0a5e51d6fd75246e5ae29250995442bf654586261889d518eae"
+  },
+  "source_digest": "ed9e8ca0bb32c0a5e51d6fd75246e5ae29250995442bf654586261889d518eae",
+  "sources": {
+    "README.md": {
+      "sha256": "ed9e8ca0bb32c0a5e51d6fd75246e5ae29250995442bf654586261889d518eae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℤ,\n    constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n      A ^ 2 = A.subst (A.subst (X * A + X * A ^ 2))) ∧\n  ∀ (A : PowerSeries ℤ),\n    constantCoeff A = 0 →\n    coeff 1 A = 1 →\n    A ^ 2 = A.subst (A.subst (X * A + X * A ^ 2)) →\n    ∀ n : ℕ, 0 < n →\n      coeff n A % 4 = if n % 6 = 3 then 3 else 1\n",
+    "state": "preparing",
+    "target_digest": "6885d21892bf5aa79979d27bf09ece30e80440ede0826c911697734c1bfb2d4c"
+  },
+  "target_id": "proposition"
+}
