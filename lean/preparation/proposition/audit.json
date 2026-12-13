@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "形式级数类型包含次数零的系数。题面从一次项起求和意味着这个常数系数为零，首个数列项为一次项系数。",
+      "clause": "integer-series",
+      "conclusion": "由常数项等于零，任一满足者可以写为从次数一开始求和的普通生成级数，系数与自然数逐一对应。",
+      "definitions": "普通生成级数以 a(n) 作为 x 的 n 次项系数，Lean 的 coeff n A 读取这个整数。",
+      "dependencies": "FORMULA 的求和约定和 OFFSET 的第一个数确定下标，EXAMPLE 的开头给出相同的下标和系数。",
+      "hypotheses": "级数属于整数形式幂级数环，由方程与两个低次系数约束。形式幂级数代数直接逐次处理系数。",
+      "nonvacuity": "solution.lean 的 generatingSeries 是 X 乘一个整数形式幂级数，给出了目标类型中的具体见证。",
+      "quantifiers": "存在量词从整数形式幂级数中选择见证，全称量词遍历同一类型，系数下标在两个部分都按自然数解释。",
+      "scope_and_credit": "Hanna 提供原数列的生成级数约定，Trureturing 构造满足该约定的整数级数并定义其系数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一次项是分类的第一个正下标，余数为 1。零次项自身等于 0，正下标分类从一次项开始。",
+      "clause": "normalization",
+      "conclusion": "题面规定的零次与一次系数恰好对应 Lean 合取的前两项，全称部分逐个保留相同的条件。",
+      "definitions": "constantCoeff A 取 A 的零次系数，coeff 1 A 取一次系数。两个等式的等号右侧都是整数。",
+      "dependencies": "源 FORMULA 以一次项开始，源 EXAMPLE 以系数为一的 x 开头，两处合读确定这两个归一化等式。",
+      "hypotheses": "常数项等于零使 A 可写成 X 乘另一级数，一次项系数等于一使该因子常数项等于一，从而是单位。",
+      "nonvacuity": "generating_equation 给出一个具备两个指定系数的级数，且该级数同时满足同一二重代入等式。",
+      "quantifiers": "存在量词的见证同时满足这两个低次系数条件，全称部分也对任意候选级数逐一施加两个条件。",
+      "scope_and_credit": "两个低次系数是从 Hanna 的生成级数定义提取出的条件。Trureturing 的生成级数定理把两者作为见证的性质。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "因为 A 的最低次项为 X，B 的最低次数为二，两次外层使用的 A 的线性项系数都为一，故两边的最低项同为 X²。",
+      "clause": "double-substitution",
+      "conclusion": "左式是 A 在形式幂级数环中的乘法平方，右式是同一个 A 的两次嵌套代入。分配律给出 X A(1+A) 的原式写法。",
+      "definitions": "令 B 等于 X 乘 A 加 X 乘 A²，A.subst B 表示将 B 代入 A 的变量，再将所得级数代入 A。",
+      "dependencies": "NAME 展开为 XA 加 XA²，FORMULA 第一式把同一内层写为 XA 乘一加 A。两种写法在整数级数环中相等。",
+      "hypotheses": "含因子 X 的 B 常数项为零，且 A 的常数项为零，所以 A 代入 B 得到的级数也具有零常数项。",
+      "nonvacuity": "Trureturing 对构造的 generatingSeries 建立此方程，证明所用两次代入都可由零常数项性质解释。",
+      "quantifiers": "同一二重代入方程既约束存在性见证，也作为每个整数形式幂级数进入全称分类的前提。",
+      "scope_and_credit": "方程来自 Hanna 的条目。后续形式化用它构造归一化解，再在模四系数环中验证分类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "存在性分支约束低次系数。全称分类在最小下标一处适用，且从正下标量化可以覆盖任意靠后的次数。",
+      "clause": "existence-and-universality",
+      "conclusion": "这两个合取分支分别给出存在性与全称同余。用生成级数唯一性，可将证明中对特定级数的结果用于任一候选。",
+      "definitions": "归一化解指零常数项、一次项系数一并满足二重代入方程的整数形式幂级数，正下标由 0 < n 指定。",
+      "dependencies": "solution.lean 第 139 至 180 行构造见证，第 210 至 222 行给出存在性与唯一性，第 392 至 399 行提供见证的同余分类。",
+      "hypotheses": "存在分支把三个约束合取到同一个见证，全称分支以三个独立前提约束同一个候选级数。",
+      "nonvacuity": "迭代从常数项为一的级数开始，每一步使已一致的系数范围多一项。稳定系数定义的极限给出满足方程的见证。",
+      "quantifiers": "目标先断言存在至少一个归一化解，再对每个归一化解和每个正自然数断言系数分类。",
+      "scope_and_credit": "Hanna 给出该数列的原始同余猜想。目标将所指定级数的存在性显式写出，并用全称量化表达分类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第一个块恰有下标 1 至 6。最后一项 6 对应 k 等于零，而下标 3 属于余数为 3 的分支。",
+      "clause": "positive-index-original-congruences",
+      "conclusion": "扣减量 k 为三给出模六余三的下标，其余五个值分别给出模六余零、一、二、四、五的下标。",
+      "definitions": "每个块包含 6n−5 到 6n，原文的 a(6n−k) 是这个次数的整数系数；Lean 直接用下标模六选择目标余数。",
+      "dependencies": "orig.html 第 166 行列出完整的 k 集合和 n 的下界。整数的除六余数把这些块与 Lean 的分支一一对应。",
+      "hypotheses": "在归一化级数假设下，块号至少为一，且最大扣减量是五，因此原式中所有被分类的下标均为正。",
+      "nonvacuity": "零常数项归一化解已由 generating_equation 给出，每个正整数块都能对该见证级数的实际系数应用。",
+      "quantifiers": "Hanna 的块号 n 遍历所有正整数，k 遍历五个指定值。Lean 量化每个正自然数下标，可遍历同一组六个下标。",
+      "scope_and_credit": "两个余数分支合起来正是 Hanna 第三段 COMMENTS 的猜想，后续形式化在每个正下标证明这一关系。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "下标 1 与 2 采用余数 1，下标 3 采用余数 3，下标 6 的模六余数为零也采用余数 1。",
+      "clause": "piecewise-mod-four",
+      "conclusion": "当且仅当下标模六余三时，模四余数是 3。其余五个下标余类的模四余数是 1。",
+      "definitions": "n % 6 是自然数下标的除六余数，coeff n A % 4 是整数系数的除四余数。两个分支的 3 和 1 都是整数。",
+      "dependencies": "把正下标 m 写成 6n−k 后，m 模六余三等价于 k 等于三。hanna_conjecture 使用相同的二分式。",
+      "hypotheses": "候选级数满足归一化与生成方程，且 n 为正。每个这样的 n 的模六余数恰在零至五之间。",
+      "nonvacuity": "EXAMPLE 的一次系数 1、三次系数 3 与六次系数 125 分别实现两个分支，存在性见证也覆盖其后的各组。",
+      "quantifiers": "题面分段公式的 m 遍历每个正下标，对应 Lean 全称变量 n。条件表达式为每个该变量选定一个值。",
+      "scope_and_credit": "分段式是 Hanna 六项分组表述的等价改写，Trureturing 的证明直接以按下标余类写出的条件式陈述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首项系数等于一，满足奇数性。常数项等于零且下标条件 0 < n 将它排除在该推论的适用范围外。",
+      "clause": "odd-positive-coefficients",
+      "conclusion": "无论下标处于哪个模六余类，正下标系数都可写成二的倍数加一，由此得到双语 value 的奇数性。",
+      "definitions": "一个整数为奇数等价于它模二余一。把整数模四余数再模二，得到该整数的模二余数。",
+      "dependencies": "此推论只依赖正下标模四余数为一或三。solution.lean 的 odd_coefficients 第 402 至 405 行复用 hanna_conjecture。",
+      "hypotheses": "对正下标使用目标的模四结论，系数可以写成四的倍数加一或加三。这两个余数模二都为一。",
+      "nonvacuity": "存在性见证提供确实具有这些系数的整数级数，源例中的前三项 1、1、3 体现正下标的奇数性。",
+      "quantifiers": "每个满足归一化方程的级数在每个正自然数下标都有此奇数性，因为模四分类对这些下标全称量化。",
+      "scope_and_credit": "Hanna 在第二段 COMMENTS 记录奇数性的观察，后续形式化将它证明为第三段模四分类的推论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "把下标零代入正下标公式会落入余数为一的普通分支，因此正下标的限制对保留零次系数为零是必要的。",
+      "clause": "degree-zero-value",
+      "conclusion": "双语 value 的零次系数陈述直接复述归一化条件，可以在存在性合取与全称分支的假设中找到对应。",
+      "definitions": "在普通形式幂级数中，零次项系数是常数项，Lean 用 constantCoeff A 表示这个整数。",
+      "dependencies": "FORMULA 的求和从 n 等于一开始，EXAMPLE 的最低次项为 x。这两处给出零次系数为零的原件依据。",
+      "hypotheses": "双语假设均写明 a(0) 等于零，求和从一次项开始也表达了同一条件。正下标分类另有 0 < n 的前提。",
+      "nonvacuity": "构造的 generatingSeries 含因子 X，故其常数项为零。generating_equation 将此作为归一化性质输出。",
+      "quantifiers": "零次项的断言对每一个归一化候选都成立，是存在性见证的一个性质，也是全称分支所列的前提。",
+      "scope_and_credit": "零次系数来自 Hanna 所指定普通生成级数的取法，Trureturing 的存在性证明也保留这一低次系数。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e5569682ad561ef307467076edc1c0dc702f08e017063b602586c1136002cfa8",
+  "repository": "lean4human/L4H-20261210-113635-4287-HannaA372577DoubleCompositionModFour",
+  "reviewer_operation": "site-review-DatoMImRmtcrGMjpunulGhme8sB2LwdIG_YmVTpwLjQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已按 revision 5、固定 sourceRevision 与 Target.lean 的 SHA-256 对齐 corrected-context.json、corrected-admin.json 和冻结稿。用指定 KaTeX 0.19.1 严格渲染了全部 24 处行内或展示公式。orig.html 第 157 行 NAME 与第 175 行 FORMULA (1) 给出同一个方程，第 172 行把求和下界设为 1，第 181 行 EXAMPLE 给出线性项，第 250 行 OFFSET 以 1 开始。第 163 行记录奇数性观察，第 166 行给出模四猜想，第 253 行署名 Paul D. Hanna，日期为 2024 年 5 月 30 日。管理详情 references[0] 的 original-conjecture、署名、年份和双语定位相符，URL 的文本锚点解码后逐字命中第三段。references[1] 的 prior-solution 定位到后续证明与奇数性推论，references[2] 的未标角色引文以级数定义、存在性与唯一性作为旁证。两个 Trureturing 链接的固定提交内容都与 solution.lean 逐字节一致。第 178 至 180 行定义级数及系数，第 210 至 222 行证明存在性与唯一性，第 392 至 399 行证明分类，第 401 至 405 行推出奇数性。两种语言的引文与定位在正文中用自然语言表达。两种 value 同时保留正下标模四分类、奇数性和零次系数。归一化级数的唯一性把后续证明关于构造级数的结论传给目标全称量化的任一满足者。审核以原件和公式渲染为据。",
+  "source_digest": "ed9e8ca0bb32c0a5e51d6fd75246e5ae29250995442bf654586261889d518eae",
+  "target_id": "proposition"
+}
